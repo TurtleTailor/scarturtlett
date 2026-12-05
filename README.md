@@ -26,6 +26,44 @@ pieces have licence questions, all listed in `PROVENANCE.md`. Until they are
 settled the project publishes source only: no binary of the runtime is
 released.
 
+## Measured
+
+What the default settings give on the reference PC (i5-13450HX, RTX 3050 6 GB laptop, 32 GB RAM,
+Windows 11), three measured runs a side of 100 s on a fixed route with warm caches. Numbers only;
+the method, every run and the commands are in
+[`docs/perf/log/2026-12-05-default-settings-frame-generation.md`](docs/perf/log/2026-12-05-default-settings-frame-generation.md).
+
+```powershell
+# With frame generation (FSR 3, 2x): what `play` starts with on a card without DLSS frame generation
+scarturtlett play <game exe> --series-s --dlss performance --framegen 2 --fg-type fsr --fps 30
+# Without (if the F1 menu saved frame generation on, add: --set VICTORY_FRAMEGEN=0 --set VICTORY_FSR_FRAMEGEN=0)
+scarturtlett play <game exe> --series-s --dlss performance --no-framegen-ready --fps 30
+```
+
+| Median of three runs (min-max) | Frame generation on | Frame generation off |
+|---|---|---|
+| Rendered frames a second | 13.6 (13.4-14.5) | 14.3 (14.2-14.6) |
+| Five-second means inside a run, fps | 9.1 to 19.4 | 8.4 to 21.7 |
+| Frame time, median of a run, ms | 73.6 (69.0-74.7) | 70.5 (68.7-70.8) |
+| Process RAM (private bytes), peak, MB | 19911 (19890-20169) | 19772 (19665-19910) |
+| Process video memory, median, MB | 4789 (4670-4806) | 4598 (4575-4617) |
+| Card's video memory, all processes, median, MB | 5186 (5161-5323) | 5074 (5000-5229) |
+| Samples of that above the card's 5233 MB budget, per run | 22%, 17%, 88% | 49%, 0%, 0% |
+| Runtime's own lines over the budget it is given | 0% | 0% |
+| Free RAM of the PC, lowest, MB | 34 to 454 | 154 to 664 |
+
+What this shows, and what it does not:
+
+- The title runs on a 6 GB card at about 14 rendered frames a second in this scene. The runtime
+  keeps to the budget it is given, but with other programs open the card as a whole was over its
+  budget in part of four of the six runs, and a 32 GB PC was nearly out of free RAM.
+  **The frame rate is not steady yet**: it moves between about 8 and 22 fps within a run.
+- Frame generation does not change the rendered frame time, and costs about 190 MB of video memory.
+  The log counts every present of the runs as going through it, none failed; how many frames
+  reach the screen is not measured here.
+- Removing the 30 fps cap changed nothing in three runs.
+- The process uses about 20 GB of RAM. Bringing that and the video memory down is the project's
+  main goal.
 ## Taking part
 
 - **Testers**: run a session on your PC and send a report. `docs/testing.md`.
