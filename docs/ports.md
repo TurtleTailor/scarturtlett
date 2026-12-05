@@ -151,7 +151,9 @@ switches: `VICTORY_PROCESS_MEMORY=0` leaves the lines out,
   alias_rt`; two GPU tests are `#[ignore]` and run with `-- --ignored` on a machine
   with a GPU (debug layer on, no errors expected).
 - **Switch**: `VICTORY_ALIAS_TARGETS=1` turns it on; unset or `0` off (the default
-  until it is measured). `2` is `1` without the discard (the barrier alone) and `3` is
+  until it is measured; `play` set `1` from 2026-12-01 and sets `0` again since
+  `docs/perf/log/2026-12-05-alias-targets-blocks.md`: black blocks in the open world with
+  it on, cause not found). `2` is `1` without the discard (the barrier alone) and `3` is
   what the original did (the barrier alone, targets share their tiles for good, no
   stale-read or remap rule; the counters still say what the rules would have found):
   they exist so that a first measurement can tell which rule a picture owes its

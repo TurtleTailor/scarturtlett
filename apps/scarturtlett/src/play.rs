@@ -46,11 +46,14 @@ const SETTINGS: &[(&str, &str)] = &[
     ("VICTORY_RELAY_COPY", "1"),
     // Measured on an RTX 3050 6 GB / 32 GB PC, one fixed route (2026-12-01): windows on a
     // 256 KiB grid with tails took 1.3 GB off the process and 290 MB off the card and made
-    // frames shorter; render targets on the title's physical pages took 231-238 MB of
-    // committed targets off the card with the picture unchanged. `--set` overrides each.
+    // frames shorter. `--set` overrides each.
     ("VICTORY_WINDOW_KB", "256"),
     ("VICTORY_WINDOW_TAILS", "1"),
-    ("VICTORY_ALIAS_TARGETS", "1"),
+    // Off since 2026-12-05: render targets on the title's physical pages took 231-238 MB of
+    // committed targets off the card, but showed black blocks in the open world in four of
+    // five interleaved runs (none in five with it off, about 135 MB more of the card's
+    // memory). `1` turns it back on until the cause is found.
+    ("VICTORY_ALIAS_TARGETS", "0"),
     // Each title page of the windows held once (same machine and route, five runs without a
     // device removal after the view fix): about 0.8 to 1 GB off the process's peak, the
     // PC's least free memory about doubled, frames no slower.
@@ -608,6 +611,13 @@ mod tests {
         // an unknown saved type is not taken
         let menu = parse_menu("VICTORY_MENU_FG_TYPE=fsr4\r\n");
         assert_eq!(with_amd(&options(), &menu).get("VICTORY_MENU_FG_TYPE").map(String::as_str), Some("auto"));
+    }
+
+    #[test]
+    fn targets_keep_their_own_memory_by_default() {
+        // Shared tiles showed black blocks in the open world (docs/perf/log/2026-12-05-alias-targets-blocks.md).
+        let s = with_amd(&options(), &[]);
+        assert_eq!(s.get("VICTORY_ALIAS_TARGETS").map(String::as_str), Some("0"));
     }
 
     #[test]

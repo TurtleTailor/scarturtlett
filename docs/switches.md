@@ -63,7 +63,7 @@ table at the time of writing; the table is the authority.
 | Group | Switches |
 |---|---|
 | Submission and copy machinery | `VICTORY_THIN=1`, `VICTORY_JOIN_PARTS=8`, `VICTORY_RELAY=2`, `VICTORY_RELAY_COPY=1` |
-| Windows, aliasing, mirror | `VICTORY_WINDOW_KB=256`, `VICTORY_WINDOW_TAILS=1`, `VICTORY_ALIAS_TARGETS=1`, `VICTORY_WINDOW_MIRROR=1` |
+| Windows, aliasing, mirror | `VICTORY_WINDOW_KB=256`, `VICTORY_WINDOW_TAILS=1`, `VICTORY_ALIAS_TARGETS=0` (off since `docs/perf/log/2026-12-05-alias-targets-blocks.md`: black blocks in the open world with it on), `VICTORY_WINDOW_MIRROR=1` |
 | Copies in the card's memory | `VICTORY_CARD_LEAN=1`, `VICTORY_WIDE_BACK=1`, `VICTORY_CARD_REHASH_RUNS=1`, `VICTORY_JOIN_COPIES=1`, `VICTORY_CARD_STEPS=2`, `VICTORY_CARD_AWAKE=0`, `VICTORY_CARD_BUFFERS_MIN_KB=64` |
 | Indirect draws, uploads, presents | `VICTORY_INDIRECT_WINDOW=1`, `VICTORY_INDIRECT_BATCH=2`, `VICTORY_UPLOAD_AHEAD=1`, `VICTORY_SHOW_AFTER=1`, `VICTORY_MAP_THREADS=1` |
 | Write-combined copies | `VICTORY_WC_NO_BACK=1`, `VICTORY_WC_NO_BACK_MIN_KB=1024`, `VICTORY_SOFT_VIEWS=copies` |
