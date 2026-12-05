@@ -100,6 +100,52 @@ This makes `target\release\scarturtlett.exe` (the runtime) and
 `target\release\scarturtlett-bench.exe` (the measurement tool). The release
 profile uses thin LTO, so the first build takes a few minutes.
 
+## Step by step
+
+The setting the reference PC is played with: the Series S profile, DLSS at
+quality, frame generation. It is the picture we like best there; it is not the
+measured setting of the table above, and it has no measurement of its own yet.
+
+1. Build (above), then open a PowerShell in the repository's folder.
+2. Fetch NVIDIA's DLSS and Streamline files (they are not in the repository):
+
+   ```powershell
+   target\release\scarturtlett.exe get-dlss
+   ```
+
+3. For FSR 3 frame generation, put AMD's two FidelityFX DLLs
+   (`amd_fidelityfx_loader_dx12.dll`, `amd_fidelityfx_framegeneration_dx12.dll`)
+   in a `fidelityfx` folder beside `scarturtlett.exe`. You fetch them yourself
+   from AMD's FidelityFX SDK.
+4. Translate the shaders, once per build (a few minutes):
+
+   ```powershell
+   target\release\scarturtlett.exe shaders <game dir>
+   ```
+
+5. Play:
+
+   ```powershell
+   target\release\scarturtlett.exe play <game exe> --series-s --dlss quality --framegen 2 --fg-type auto --fps 30
+   ```
+
+   `--fg-type auto` takes DLSS Frame Generation where the card has it and FSR 3
+   (2x) elsewhere; `--fg-type fsr` asks for FSR 3. F1 in the game is the settings
+   menu, and what it saves wins over these options on the next start.
+6. After the first session, quit and make its pipelines ahead of time, so that
+   the next one stutters less:
+
+   ```powershell
+   target\release\scarturtlett.exe warm --used
+   ```
+
+7. Optional, on an RTX 30 or 20: DLSS Frame Generation in place of FSR 3 with
+   MFG Unlocker, a third-party file that is not part of this project
+   (`docs/testing.md`, "Useful extras"). The command of step 5 stays the same.
+
+If the picture is too slow, `--dlss balanced` or `--dlss performance` renders
+fewer pixels. `docs/testing.md` has the longer guide and how to report a session.
+
 ## Usage
 
 The runtime:
