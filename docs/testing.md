@@ -147,6 +147,17 @@ so, or after 14 days without an answer.
 - **A second opinion on a switch.** An issue may ask you to try a switch:
   `scarturtlett play <game exe> --set VICTORY_NAME=value`. The switches are
   listed in `docs/switches.md`. Say in your comment exactly which you set.
+- **DLSS Frame Generation on a card without it.** `play` asks for frame
+  generation by default (`--framegen 2`, `--fg-type auto`): DLSS Frame
+  Generation where Streamline says the card runs it, else AMD FSR 3 (2x).
+  On an RTX 30 or 20 Streamline says no, so FSR 3 is used. MFG Unlocker
+  (`github.com/dashdogy/MFG-Unlocker`, a third-party file that is not in this
+  repository and that you fetch and trust yourself) changes that answer: copy
+  its DLL beside `scarturtlett.exe` under the name `winmm.dll` and start as
+  usual; `auto` then takes DLSS Frame Generation, and `--fg-type fsr` still
+  picks FSR 3. Seen working once on an RTX 3050 6 GB (2026-12-05, the log
+  says "DLSS Frame Generation runs on this card"); not measured. Say in a
+  report that it was installed.
 - **More log detail.** Only when asked: a build with `--profile diag -p
   scarturtlett --features diagnostics` logs debug lines; `--set
   VICTORY_LOG=debug` turns them on.
