@@ -1,0 +1,39 @@
+[package]
+name = "scarturtlett-metrics"
+description = "Measurement library for scarturtlett: log parsing, samplers, run records and comparison."
+version.workspace = true
+edition.workspace = true
+license.workspace = true
+rust-version.workspace = true
+publish.workspace = true
+
+[features]
+# The samplers (process and system memory through Win32, the GPU through
+# `nvidia-smi` and the performance counters) and the process list. Without
+# it the crate is only data types, parsing, summaries and comparison, with
+# no dependency on the Windows API.
+default = ["samplers"]
+samplers = ["dep:windows"]
+
+[dependencies]
+anyhow = { workspace = true }
+serde = { workspace = true }
+serde_json = { workspace = true }
+windows = { workspace = true, optional = true, features = [
+    "Win32_Foundation",
+    "Win32_Security",
+    "Win32_System_Diagnostics_Debug",
+    "Win32_System_Diagnostics_ToolHelp",
+    "Win32_System_Kernel",
+    "Win32_System_LibraryLoader",
+    "Win32_System_Memory",
+    "Win32_System_Performance",
+    "Win32_System_ProcessStatus",
+    "Win32_System_Threading",
+] }
+
+[dev-dependencies]
+tempfile = { workspace = true }
+
+[lints]
+workspace = true

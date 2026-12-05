@@ -1,0 +1,61 @@
+[package]
+name = "scarturtlett-shader"
+description = "Xbox shader containers (DXBC/DXIL + precompiled GFX10) to host shaders."
+version.workspace = true
+edition.workspace = true
+rust-version.workspace = true
+license.workspace = true
+publish.workspace = true
+
+[dependencies]
+thiserror.workspace = true
+zlib-rs.workspace = true
+
+[features]
+# Host D3D12 pipeline checks (`emit::host`).
+host = ["dep:windows"]
+# Debugging switches (emitted-module dumps and the like).
+diagnostics = []
+
+[[bench]]
+name = "guard_runs"
+harness = false
+
+[target.'cfg(windows)'.dependencies]
+windows-sys = { workspace = true, features = ["Win32_System_LibraryLoader"] }
+windows = { workspace = true, optional = true, features = [
+    "Win32_Foundation",
+    "Win32_Graphics_Direct3D",
+    "Win32_Graphics_Direct3D12",
+    "Win32_Graphics_Dxgi",
+    "Win32_Graphics_Dxgi_Common",
+] }
+
+[target.'cfg(windows)'.dev-dependencies]
+windows = { workspace = true, features = [
+    "Win32_Foundation",
+    "Win32_Graphics_Direct3D",
+    "Win32_Graphics_Direct3D12",
+    "Win32_Graphics_Dxgi",
+    "Win32_Graphics_Dxgi_Common",
+] }
+
+# The lint table of the Slim origin (PROVENANCE.md): `cargo clippy` runs with
+# `-D warnings`, and this code keeps the allowances it was written against,
+# with those of the lints that the newer toolchain (1.100, against 1.98 at the
+# origin) added and that nobody has tidied yet.
+[lints.rust]
+unsafe_op_in_unsafe_fn = "deny"
+unused_must_use = "deny"
+
+[lints.clippy]
+all = { level = "warn", priority = -1 }
+type_complexity = "allow"
+needless_range_loop = "allow"
+chunks_exact_to_as_chunks = "allow"
+sliced_string_as_bytes = "allow"
+collapsible_match = "allow"
+manual_clamp = "allow"
+implicit_saturating_sub = "allow"
+min_max = "allow"
+undocumented_unsafe_blocks = "allow"

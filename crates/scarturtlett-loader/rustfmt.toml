@@ -1,0 +1,3 @@
+# Slim-origin code keeps its own formatting (PROVENANCE.md): `cargo fmt` leaves
+# this crate alone, so that what is ported from the forks stays a small diff.
+disable_all_formatting = true

@@ -1,0 +1,76 @@
+[workspace]
+resolver = "3"
+# crates/*: the runtime (the Slim-origin crates, see PROVENANCE.md) and the
+# measurement library. apps/*: the runtime command line and the measurement
+# command line. The fake layer is a stand-in program for the bench tests.
+members = ["crates/*", "apps/*", "xtask", "tests/fixtures/fake-layer"]
+# The loader tests build this fixture on demand, into a folder of their own.
+exclude = ["tests/fixtures/hle-probe"]
+
+[workspace.package]
+version = "0.1.0"
+edition = "2024"
+license = "GPL-3.0-or-later"
+rust-version = "1.100"
+publish = false
+
+# Shared dependency versions live here; member crates use `{ workspace = true }`.
+[workspace.dependencies]
+# Internal crates
+scarturtlett-core = { path = "crates/scarturtlett-core" }
+scarturtlett-pe = { path = "crates/scarturtlett-pe" }
+scarturtlett-loader = { path = "crates/scarturtlett-loader" }
+scarturtlett-hle = { path = "crates/scarturtlett-hle" }
+scarturtlett-gpu = { path = "crates/scarturtlett-gpu" }
+scarturtlett-shader = { path = "crates/scarturtlett-shader" }
+scarturtlett-formats = { path = "crates/scarturtlett-formats" }
+scarturtlett-pipeline = { path = "crates/scarturtlett-pipeline" }
+scarturtlett-game = { path = "crates/scarturtlett-game" }
+scarturtlett-metrics = { path = "crates/scarturtlett-metrics" }
+
+# External crates
+anyhow = "1.0.104"
+thiserror = "2.0.21"
+clap = { version = "4.6.9", features = ["derive"] }
+tracing = "0.1.44"
+tracing-subscriber = { version = "0.3.23", features = ["env-filter"] }
+serde = { version = "1.0.229", features = ["derive"] }
+serde_json = { version = "1", features = ["float_roundtrip"] }
+toml = "1.2.2"
+object = { version = "0.41.0", default-features = false, features = ["read_core", "pe", "coff", "archive", "std"] }
+windows-sys = "0.61.2"
+windows = "0.62.2"
+windows-core = "0.62.2"
+blake3 = "1.8.7"
+memchr = "2.8.3"
+# SIMD-accelerated pure-Rust zlib/deflate (Zlib license, runtime AVX2/SSE4.2 dispatch).
+zlib-rs = { version = "0.6.8", default-features = false, features = ["std"] }
+walkdir = "2.5.1"
+tempfile = "3.27.0"
+# Opus decoding for the console's audio decoder (BSD-3-Clause, pure Rust).
+opus-pure = "0.2.4"
+
+# The lints of our own crates (the measurement library and tool, xtask, the
+# fake layer). The Slim-origin crates carry a lint table of their own in their
+# manifests: they were written against clippy allowances this table does not
+# have, and they are not rewritten to satisfy new lints (PROVENANCE.md).
+[workspace.lints.rust]
+unsafe_op_in_unsafe_fn = "deny"
+
+[profile.dev.package."*"]
+# Dependencies (hashing, parsing) are hot paths when chewing through
+# gigabytes of game data; keep them fast even in debug builds.
+opt-level = 2
+
+[profile.release]
+debug = "line-tables-only"
+# Thin link-time optimization: calls between the workspace's crates can be
+# inlined. From fxceless/victory-fork (pull request 1117). Not measured here;
+# the link step takes longer.
+lto = "thin"
+
+# The development build: release code generation plus the `diagnostics`
+# feature (`cargo build --profile diag -p scarturtlett --features diagnostics`),
+# kept in its own folder so it does not evict the plain release build.
+[profile.diag]
+inherits = "release"

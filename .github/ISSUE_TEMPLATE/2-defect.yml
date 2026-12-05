@@ -1,0 +1,63 @@
+name: Defect
+description: One problem of the runtime, described once. Opened by triage from test reports, or by a contributor who has reproduced it.
+title: "<symptom in one line, without the card's name>"
+labels: ["defect", "status: needs triage"]
+body:
+  - type: markdown
+    attributes:
+      value: |
+        A defect is the single place where one problem is tracked: every report of it, every card it touches, and its fix. Testers: use the **Test report** form instead.
+  - type: textarea
+    id: symptom
+    attributes:
+      label: Symptom
+      description: What goes wrong, in words a tester would search for.
+    validations:
+      required: true
+  - type: textarea
+    id: reproduce
+    attributes:
+      label: How to reproduce
+      description: Command line, place in the game, time until it shows. `<game exe>` in place of paths.
+    validations:
+      required: true
+  - type: textarea
+    id: hardware
+    attributes:
+      label: Affected hardware
+      description: One row per machine that shows it. Triage keeps this table current.
+      value: |
+        | GPU | VRAM | Driver | Commit | Report |
+        |---|---|---|---|---|
+        |  |  |  |  | # |
+    validations:
+      required: true
+  - type: textarea
+    id: unaffected
+    attributes:
+      label: Not affected
+      description: Machines that ran the same thing without it, same columns. This is what narrows a cause.
+      value: |
+        | GPU | VRAM | Driver | Commit | Report |
+        |---|---|---|---|---|
+  - type: textarea
+    id: evidence
+    attributes:
+      label: Evidence
+      description: The log lines, figures or measurements that show it. Short excerpts, not whole logs.
+      render: text
+  - type: input
+    id: area
+    attributes:
+      label: Suspected area
+      description: Crate or file, if known.
+      placeholder: crates/scarturtlett-gpu (texture pool)
+  - type: textarea
+    id: fix
+    attributes:
+      label: Fix
+      description: Filled when it is fixed. The pull request, the commit on main, and who verified it on which card.
+      value: |
+        - Pull request:
+        - Commit on main:
+        - Verified on:

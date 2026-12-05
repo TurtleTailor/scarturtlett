@@ -1,0 +1,13 @@
+.superpowers/
+target/
+.local/
+/scarturtlett.toml
+
+.claude/
+
+# What a tester's machine makes, in case it lands here.
+scarturtlett-report.md
+*.jsonl
+*.log
+*.mmp
+*.etl

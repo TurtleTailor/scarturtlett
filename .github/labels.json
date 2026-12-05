@@ -1,0 +1,39 @@
+[
+  {"name": "report", "color": "c5def5", "description": "Raw test report of one session; triage attaches it to a defect"},
+  {"name": "defect", "color": "d73a4a", "description": "One problem of the runtime, tracked in one place"},
+  {"name": "task", "color": "0e8a16", "description": "Work that is not a defect: memory reduction, port, tooling, documents"},
+
+  {"name": "status: needs triage", "color": "fbca04", "description": "Not read by a maintainer yet"},
+  {"name": "status: needs info", "color": "fbca04", "description": "Waiting for the reporter; closed after 14 days without an answer"},
+  {"name": "status: confirmed", "color": "fbca04", "description": "Reproduced or reported by two machines; cause not known yet"},
+  {"name": "status: ready", "color": "0e8a16", "description": "Scoped and open for anyone to claim"},
+  {"name": "status: claimed", "color": "5319e7", "description": "Someone is working on it (see the assignee)"},
+  {"name": "status: fixed-unverified", "color": "1d76db", "description": "Fix is on main; waiting for a tester with affected hardware"},
+  {"name": "status: verified", "color": "0e8a16", "description": "Fix confirmed on affected hardware"},
+  {"name": "duplicate", "color": "cfd3d7", "description": "Consolidated into another issue"},
+  {"name": "wontfix", "color": "cfd3d7", "description": "Outside the project's goals"},
+
+  {"name": "priority: memory", "color": "b60205", "description": "Reduces RAM or VRAM use, or reports running out of either: the project's main goal"},
+  {"name": "priority: crash", "color": "b60205", "description": "Crash, freeze or no start"},
+
+  {"name": "gpu: nvidia", "color": "76b900", "description": "Seen on an NVIDIA card"},
+  {"name": "gpu: amd", "color": "ed1c24", "description": "Seen on an AMD card"},
+  {"name": "gpu: intel", "color": "0071c5", "description": "Seen on an Intel card"},
+  {"name": "vram: 4gb", "color": "bfdadc", "description": "Seen with 4 GB of VRAM or less"},
+  {"name": "vram: 6gb", "color": "bfdadc", "description": "Seen with 6 GB of VRAM"},
+  {"name": "vram: 8gb", "color": "bfdadc", "description": "Seen with 8 GB of VRAM"},
+  {"name": "vram: 12gb", "color": "bfdadc", "description": "Seen with 10 to 12 GB of VRAM"},
+  {"name": "vram: 16gb+", "color": "bfdadc", "description": "Seen with 16 GB of VRAM or more"},
+
+  {"name": "area: gpu", "color": "d4c5f9", "description": "crates/scarturtlett-gpu"},
+  {"name": "area: shader", "color": "d4c5f9", "description": "crates/scarturtlett-shader"},
+  {"name": "area: hle", "color": "d4c5f9", "description": "crates/scarturtlett-hle"},
+  {"name": "area: loader", "color": "d4c5f9", "description": "crates/scarturtlett-loader, scarturtlett-pe"},
+  {"name": "area: formats", "color": "d4c5f9", "description": "crates/scarturtlett-formats, scarturtlett-pipeline, scarturtlett-game"},
+  {"name": "area: app", "color": "d4c5f9", "description": "apps/scarturtlett (play, warm, the menu)"},
+  {"name": "area: bench", "color": "d4c5f9", "description": "Measurement: scarturtlett-metrics, scarturtlett-bench, docs/perf"},
+  {"name": "area: docs", "color": "d4c5f9", "description": "Documents and repository rules"},
+
+  {"name": "ai-assisted", "color": "ededed", "description": "An AI agent wrote or reviewed part of this"},
+  {"name": "needs rebase", "color": "e99695", "description": "Conflicts with main; the author rebases"}
+]

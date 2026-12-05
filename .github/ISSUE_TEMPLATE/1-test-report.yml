@@ -1,0 +1,111 @@
+name: Test report
+description: What happened in one session on your PC, with or without problems. Raw data; triage attaches it to a defect.
+title: "[report] <card> <VRAM> GB: <one line of what happened>"
+labels: ["report", "status: needs triage"]
+body:
+  - type: markdown
+    attributes:
+      value: |
+        Follow `docs/testing.md` first. One report per session. **No game files and no links to the game**, ever.
+  - type: input
+    id: commit
+    attributes:
+      label: Commit
+      description: The first line of the Build section of `scarturtlett-report.md` (`git rev-parse --short=12 HEAD`).
+      placeholder: 8ba2afff1ca7
+    validations:
+      required: true
+  - type: dropdown
+    id: vendor
+    attributes:
+      label: GPU vendor
+      options: [NVIDIA, AMD, Intel]
+    validations:
+      required: true
+  - type: input
+    id: gpu
+    attributes:
+      label: GPU model
+      placeholder: GeForce RTX 3050 Laptop
+    validations:
+      required: true
+  - type: dropdown
+    id: vram
+    attributes:
+      label: Dedicated VRAM
+      options: ["4 GB or less", "6 GB", "8 GB", "10 to 12 GB", "16 GB or more"]
+    validations:
+      required: true
+  - type: input
+    id: driver
+    attributes:
+      label: Driver version
+      placeholder: "610.88"
+    validations:
+      required: true
+  - type: input
+    id: ram
+    attributes:
+      label: System RAM
+      placeholder: 16 GB
+    validations:
+      required: true
+  - type: dropdown
+    id: result
+    attributes:
+      label: Result
+      options:
+        - Ran without problems
+        - Does not start
+        - Crash or freeze
+        - Out of memory (RAM or VRAM)
+        - Broken graphics
+        - Low performance or stutter
+        - Sound, input or saving problem
+        - Other
+    validations:
+      required: true
+  - type: input
+    id: command
+    attributes:
+      label: Command line
+      description: Exactly how you started it, with `<game exe>` in place of the path.
+      placeholder: scarturtlett play <game exe> --series-s
+    validations:
+      required: true
+  - type: textarea
+    id: what
+    attributes:
+      label: What happened
+      description: What you did, where in the game, how long after the start, and what you saw. For a clean session, how long you played and what you covered.
+    validations:
+      required: true
+  - type: input
+    id: memory
+    attributes:
+      label: Memory at the end (F3 panel)
+      description: VRAM in use against the budget, and RAM of the process, as the F3 panel or Task Manager showed them.
+      placeholder: "VRAM 4.9 of 5.2 GB, RAM 11.4 GB"
+  - type: input
+    id: defect
+    attributes:
+      label: Existing defect
+      description: The number of a defect that already describes this, if you found one.
+      placeholder: "#123"
+  - type: textarea
+    id: report
+    attributes:
+      label: scarturtlett-report.md
+      description: Paste the whole file that `scripts\test-report.ps1` wrote. Attach the full log of the session below it when it crashed.
+      render: markdown
+    validations:
+      required: true
+  - type: checkboxes
+    id: rules
+    attributes:
+      label: Rules
+      options:
+        - label: I prepared the caches before the session (`shaders`, `warm --used`).
+          required: true
+        - label: This report holds no game files and no link to the game.
+          required: true

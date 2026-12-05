@@ -1,0 +1,29 @@
+name: Task
+description: A piece of work that is not a defect - a memory reduction, a port from another fork, tooling, documents.
+title: "<what will be true when this is done>"
+labels: ["task", "status: needs triage"]
+body:
+  - type: textarea
+    id: goal
+    attributes:
+      label: Goal
+      description: What is true when this is done, and why it matters. For memory work, which memory (RAM, VRAM, commit) and where it is spent today.
+    validations:
+      required: true
+  - type: textarea
+    id: done
+    attributes:
+      label: Done when
+      description: The checks that prove it - a test, a measurement in `docs/perf/log/`, a command and its output.
+    validations:
+      required: true
+  - type: textarea
+    id: scope
+    attributes:
+      label: Scope
+      description: Files or crates it touches, and what it must not touch. Other issues it depends on.
+  - type: textarea
+    id: source
+    attributes:
+      label: Source
+      description: For a port - the fork, the commit and its licence. Otherwise empty.

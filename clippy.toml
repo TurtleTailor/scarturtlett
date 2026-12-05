@@ -1,0 +1,7 @@
+# Every interval in the measurement code is taken from `Instant`, a monotonic
+# clock, so that a jump of the wall clock cannot change a time or a timeout.
+# The wall clock may only label a run or a log file; those places say so with
+# an `allow` that names this reason.
+disallowed-methods = [
+    { path = "std::time::SystemTime::now", reason = "intervals are measured with Instant; the wall clock only labels" },
+]
