@@ -24,7 +24,7 @@ frame time already have a tool.
 |---|---|
 | `cargo build --release` | Builds `scarturtlett.exe` and `scarturtlett-bench.exe` (thin LTO; the first build takes minutes). |
 | `cargo build --profile diag -p scarturtlett --features diagnostics` | The release build plus debug logs and the debugging switches (frame capture, dumps). Slower; never measure with it unless the log says so. |
-| `cargo test --workspace` | Every test that needs no game and no particular card. Tests that need a real adapter are `#[ignore]` and run with `-- --ignored --test-threads=1`. |
+| `cargo test --workspace` | Every test that needs no game and no particular card. Tests that need a real adapter are `#[ignore]` and run with `-- --ignored --test-threads=1`. A few tests of `scarturtlett-gpu` and `scarturtlett-loader` touch the process's own memory or code and now and then fail beside the others: if one does, run again with `-- --test-threads=1`, as CI does. |
 | `cargo clippy --workspace --all-targets -- -D warnings` | Lints. The Slim-origin crates carry their own lint tables. |
 | `cargo fmt --all -- --check` | Formatting of our crates. The Slim-origin crates are not formatted (`rustfmt.toml` in each): never reformat them. |
 | `cargo xtask policy` | The repository policy check (`xtask/src/policy.rs`): no binaries, no game files or paths, no SDK text, no title constants in code of ours. Must be clean before every commit. |

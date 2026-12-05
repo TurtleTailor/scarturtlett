@@ -1094,9 +1094,12 @@ back lists), spare scratch chunks trimmed (MB), new allocators the device would 
 allocator that recorded much is replaced and the old one retired; a list resets on the new one
 and records again), `list::tests::the_idle_pool_gives_up_its_oldest_lists_and_their_bytes`,
 `list::thin::tests` (the back lists' pool, a back list let go takes its wait), and
-`procmem::tests` (the line; the upload buffer measurement). Two tests of `indirect` fail on the
+`procmem::tests` (the line; the upload buffer measurement). Two tests of `indirect` failed on the
 RTX 3050 with and without this change (`host_list_budget_starts_empty_at_each_submission`,
-`warp_batch_charges_every_execution`): not touched.
+`warp_batch_charges_every_execution`) and were not touched then. Found on 2026-12-05: both
+assert what `VICTORY_INDIRECT_REST=1` does (a record that does not fit takes the rest of the
+budget), and the switch is off by default. They now skip themselves without the switch, and CI
+runs them with it.
 
 ## Lazy compare of big copies in the card's memory (`VICTORY_LAZY_COMPARE_MB`)
 
